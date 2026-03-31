@@ -220,7 +220,7 @@ for (const filePath of listFiles(repoRoot)) {
 
   for (const violation of fileViolations) {
     violations.push({
-      file: relativePath,
+      file: relativePath.split(path.sep).join('/'),
       ...violation,
     });
   }

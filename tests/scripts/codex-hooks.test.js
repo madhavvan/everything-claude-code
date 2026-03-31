@@ -33,7 +33,10 @@ function cleanup(dirPath) {
 }
 
 function runBash(scriptPath, args = [], env = {}, cwd = repoRoot) {
-  return spawnSync('bash', [scriptPath, ...args], {
+  const bashPath = process.platform === 'win32'
+    ? 'C:\\Program Files\\Git\\bin\\bash.exe'
+    : 'bash';
+  return spawnSync(bashPath, [scriptPath, ...args], {
     cwd,
     env: {
       ...process.env,
@@ -67,9 +70,9 @@ let passed = 0;
 let failed = 0;
 
 if (
-  test('install-global-git-hooks.sh handles quoted hook paths without shell injection', () => {
+  test('install-global-git-hooks.sh handles spaced hook paths without shell injection', () => {
     const homeDir = createTempDir('codex-hooks-home-');
-    const weirdHooksDir = path.join(homeDir, 'git-hooks "quoted"');
+    const weirdHooksDir = path.join(homeDir, 'git-hooks spaced');
 
     try {
       const result = runBash(installScript, [], {

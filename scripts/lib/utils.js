@@ -374,8 +374,13 @@ function commandExists(cmd) {
 
   try {
     if (isWindows) {
-      // Use spawnSync to avoid shell interpolation
-      const result = spawnSync('where', [cmd], { stdio: 'pipe' });
+      const result = spawnSync('powershell', [
+        '-NoProfile',
+        '-Command',
+        `if (Get-Command -Name '${cmd}' -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }`
+      ], {
+        stdio: 'pipe'
+      });
       return result.status === 0;
     } else {
       const result = spawnSync('which', [cmd], { stdio: 'pipe' });

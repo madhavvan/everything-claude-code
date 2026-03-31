@@ -7,6 +7,9 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const SCRIPT = path.join(__dirname, '..', '..', 'scripts', 'orchestrate-codex-worker.sh');
+const BASH = process.platform === 'win32'
+  ? 'C:\\Program Files\\Git\\bin\\bash.exe'
+  : 'bash';
 
 console.log('=== Testing orchestrate-codex-worker.sh ===\n');
 
@@ -33,7 +36,7 @@ test('fails fast for an unreadable task file and records failure artifacts', () 
   try {
     spawnSync('git', ['init'], { cwd: tempRoot, stdio: 'ignore' });
 
-    const result = spawnSync('bash', [SCRIPT, missingTaskFile, handoffFile, statusFile], {
+    const result = spawnSync(BASH, [SCRIPT, missingTaskFile, handoffFile, statusFile], {
       cwd: tempRoot,
       encoding: 'utf8'
     });
